@@ -292,8 +292,8 @@ final class NowPlayingWatcher {
 ///   播放 / 暂停）。进选择模式靠音量手势 **▲▼▲▼**：只读 `outputVolume`，不用占音频，
 ///   也不依赖 SET 有没有被投递过来。手势本身会挪动音量，认出来之后立刻还原再接管。
 /// - **选择模式**：静音保活切成非混音会话并登记「正在播放」，SET 这时才收得到：单击确认、
-///   双击退出、三击主页；▲▼ 只当导航，中间的音量锁成一个固定值（默认 60%），按多久都不会
-///   顶到 100% 或压成静音。音乐界面按下「开始音乐」、双击 SET 或闲置 2 分钟就回到音乐模式，
+///   双击主页、三击退出；▲▼ 只当导航，中间的音量锁成一个固定值（默认 60%），按多久都不会
+///   顶到 100% 或压成静音。音乐界面按下「开始音乐」、三击 SET 或闲置 2 分钟就回到音乐模式，
 ///   音频立刻归还，音量也还回进来之前的值。
 final class HandlebarInput {
     var onControl: ((CarPlayControl) -> Void)?
@@ -478,7 +478,7 @@ final class HandlebarInput {
         }
         renewWindow()
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-        onLog?("车把按键：进入选择模式（\(reason)）· 音频已借用，▲▼ 导航 / SET 单击确认 · 双击退出，音乐界面按「开始音乐」也会自动回来")
+        onLog?("车把按键：进入选择模式（\(reason)）· 音频已借用，▲▼ 导航 / SET 单击确认 · 双击主页、三击退出，音乐界面按「开始音乐」也会自动回来")
         onModeChange?(true)
     }
 
@@ -525,11 +525,12 @@ final class HandlebarInput {
         ticker = timer
     }
 
-    /// 选择模式期间借用「正在播放」的身份，锁屏标题只是给一眼看清现在是谁在接管。
+    /// 选择模式期间借用「正在播放」的身份。CarPlay 右上角与锁屏显示的名字都取自这里，
+    /// 所以标题用「按键模式」，一眼能看出现在是车把在接管；App 名仍是 CarWithin（见 CFBundleDisplayName#Car）。
     private func claimNowPlaying() {
         isClaiming = true
         var info = MPNowPlayingInfoCenter.default().nowPlayingInfo ?? [:]
-        info[MPMediaItemPropertyTitle] = "CarWithin"
+        info[MPMediaItemPropertyTitle] = "按键模式"
         info[MPMediaItemPropertyArtist] = "车把按键 · 选择模式"
         info[MPNowPlayingInfoPropertyPlaybackRate] = 1.0
         info[MPNowPlayingInfoPropertyIsLiveStream] = true
@@ -955,8 +956,8 @@ final class HandlebarInput {
         if isSelecting {
             switch n {
             case 1: fire(.select, "SET 单击")
-            case 2: exitSelection(reason: "SET 双击")
-            default: fire(.home, "SET \(n) 击")
+            case 2: fire(.home, "SET 双击")
+            default: exitSelection(reason: n == 3 ? "SET 三击" : "SET \(n) 击")
             }
         } else {
             switch n {

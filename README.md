@@ -10,12 +10,16 @@
 
 ## 一、先装哪个
 
-**推荐：`releases/CarWithin-1.0.6-150aura-cfmoto-nopreset-unsigned.ipa`（1.0.6 / build 44）**
+**推荐：`releases/CarWithin-1.0.6-150aura-cfmoto-swapclicks-unsigned.ipa`（1.0.6 / build 46）**
 
 - 稳定线，投屏行为与原版 1.0.6 一致；
 - 第一次在仪表上出画后，首页的「春风 150AURA 仪表连接」说明卡片会自动收起，只留「本机 CarPlay」；
 - 想再看说明：齿轮 → 画面 → 连接引导 → 打开「显示连接引导卡片」；
-- **不含任何内置 Wi-Fi 名称／密码**：首次使用请在「Wi-Fi 预设」里添加自己的仪表热点（名称、密码、信道 36）。
+- **不含任何内置 Wi-Fi 名称／密码**：首次使用请在「Wi-Fi 预设」里添加自己的仪表热点（名称、密码、信道 36）；
+- 选择模式里 **双击 SET = 回 CarPlay 主页，三击 SET = 退出选择模式**（单击仍是确认）；
+- 进入选择模式时，CarPlay 右上角的「正在播放」名称与锁屏标题显示为 **按键模式**。
+
+`CarWithin-1.0.6-150aura-cfmoto-nopreset-unsigned.ipa`（build 44）是上一版，除上述两条交互/标签改动外完全相同，可作回退备用。
 
 安装方式见 `docs/春风150AURA投屏配置指导.md`，签名/续签见 `docs/AltLoad免电脑续签操作指南.md`。所有 IPA 均为**未签名**包，需要自签工具（AltStore / SideStore / ESign / AltLoad 等）。
 
@@ -32,7 +36,7 @@
 ```
 docs/       教程正文、先看这里、续签指南
 tutorial/   15 张知识卡片 PNG（可直接发群/朋友圈）+ 可改字 HTML
-releases/   当前推荐安装包 + SHA256SUMS.txt
+releases/   推荐版与上一版安装包 + SHA256SUMS.txt
 source/     源码快照（App / Core / 工程文件，已剔除 MFi 私钥，不含任何内置 Wi-Fi）
 logs/       两次实车日志 + BACK / 帧率分析结论
 ```
@@ -41,7 +45,8 @@ logs/       两次实车日志 + BACK / 帧率分析结论
 
 | 文件 | 版本(构建) | 说明 |
 | --- | --- | --- |
-| `CarWithin-1.0.6-...-nopreset-unsigned.ipa` | 1.0.6 (44) | **推荐**。首次出画后收起连接引导卡片；已移除内置 Wi-Fi 名称／密码 |
+| `CarWithin-1.0.6-...-swapclicks-unsigned.ipa` | 1.0.6 (46) | **推荐**。双击=主页、三击=退出；CarPlay 右上角显示「按键模式」；无内置 Wi-Fi |
+| `CarWithin-1.0.6-...-nopreset-unsigned.ipa` | 1.0.6 (44) | 上一版（回退用）。双击=退出、三击=主页；右上角仍显示 CarWithin |
 | —（未分发） | 1.0.6 (43) | 同上，但内置了仪表 Wi-Fi 预设 |
 | —（未分发） | 1.0.6 (38) | 稳定线：去掉赞赏/反馈/贡献者，菜单只留 150AURA 与浏览器 |
 | —（未分发） | 1.0.8 (42) | 试验：BACK 后守候式恢复。**实测无效**，仅留档 |

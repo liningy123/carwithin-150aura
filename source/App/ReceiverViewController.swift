@@ -3751,7 +3751,7 @@ extension ReceiverViewController {
                     .guide("1 默认", icon: ("1.circle.fill", .systemBlue), "连上就是音乐模式：▲▼ 音量、长按切歌、SET 播放 / 暂停，全是原车功能"),
                     .guide("2 进入", icon: ("2.circle.fill", .systemBlue), "依次按 ▲ ▼ ▲ ▼（上下上下）—— 手机轻震即进入选择模式"),
                     .guide("3 选择", icon: ("3.circle.fill", .systemBlue), "▲▼ 只在 CarPlay 里上下移动（音量锁在 \(Int((handlebar.lockVolume * 100).rounded()))%，不会变），SET 单击确认"),
-                    .guide("4 回来", icon: ("4.circle.fill", .systemBlue), "在音乐界面点「开始音乐」，或再双击一次 SET —— 回到音乐模式")
+                    .guide("4 回来", icon: ("4.circle.fill", .systemBlue), "在音乐界面点「开始音乐」，或连按三次 SET —— 回到音乐模式（双击是回 CarPlay 主页）")
                 ]),
                 SettingsSection("音乐模式（默认）", footer: "这一档本机不占音频、不登记「正在播放」，音乐和锁屏都还是你原来的 App。进入靠音量手势，所以要先按 ▲▼ 各两下：这四下会真的调音量（净变化为零），认出来后立刻还原。长按 ▲▼ 是连续事件，不会误判成手势。", [
                     .info("▲ / ▼ 短按", "音量"),
@@ -3764,8 +3764,8 @@ extension ReceiverViewController {
                     .info("▲ / ▼ 短按", "上一项 / 下一项（音量锁定，不变响度）"),
                     .info("▲ / ▼ 长按", "上一项 / 下一项（不切歌、不改音量）"),
                     .info("SET 单击", "确认"),
-                    .info("SET 双击", "退出（手动兜底）"),
-                    .info("SET 三击", "主页"),
+                    .info("SET 双击", "主页"),
+                    .info("SET 三击", "退出（手动兜底）"),
                     .info("音乐界面「开始音乐」", "自动回到音乐模式"),
                     .info("别的 App 播放", "保持选择模式")
                 ]),

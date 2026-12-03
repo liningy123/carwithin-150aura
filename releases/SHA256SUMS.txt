@@ -1,1 +1,2 @@
 9c35557e48d588c7beb78278114adca1991177c3265d2d4a7e490aa4604c1f79  CarWithin-1.0.6-150aura-cfmoto-nopreset-unsigned.ipa
+e232d103d7e5bb6bd31160040604f3705537eeb8e03caf0d69a4e02f1f647dd8  CarWithin-1.0.6-150aura-cfmoto-swapclicks-unsigned.ipa
